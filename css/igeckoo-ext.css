@@ -321,3 +321,39 @@ body.view-empresas #header .menu-computer .navbar-nav .nav-link#img-menu-empresa
    What survives here styles the HOME page, which did not change: the dropdown
    alignment fix, the language switch, the MX sprite, the mobile page list, the
    rebuilt contact and vacancy blocks and the WhatsApp button. */
+
+/* --- shorter splash (2026-12) ---------------------------------------------
+   app.css pads both halves with percentages of the viewport width and gives
+   each circle a 50px gap, so the splash was ~1.5 screens tall and the left
+   half was an empty black column while scrolling. With Analytics and Vacancies
+   gone, five circles with a tighter rhythm fit in about one screen, and the
+   headline is centred beside them. */
+@media (min-width: 768px) {
+    #splash .left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 110px 5% 30px;
+    }
+    #splash .right {
+        padding: 110px 5% 30px;
+        background-size: cover;
+    }
+    #splash .right .row.m-t-50 {
+        margin-top: 20px !important;
+    }
+}
+
+/* app.css fixes #consulting-banner at 900px, but its content is taller on small
+   screens. The video and vacancies blocks that followed it used to absorb the
+   overflow with big top margins; without them it ran into the contact heading. */
+@media (max-width: 991.98px) {
+    #consulting-banner {
+        height: auto;
+        min-height: 900px;
+    }
+    #consulting-banner .bottom.go-live {
+        height: auto;
+        min-height: 350px;
+    }
+}
